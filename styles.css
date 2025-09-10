@@ -61,7 +61,7 @@ html,body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Rob
 .media-section { margin-bottom:1.25rem; }
 .hero-image {
   width:100%;
-  height: clamp(180px, 80vw, 1000px);
+  height: clamp(180px, 35vw, 1000px);
   object-fit:cover;
   border-radius:8px;
   display:block;
