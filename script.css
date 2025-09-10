@@ -29,6 +29,7 @@
   });
 
   // close mobile nav after clicking link (nice UX)
+
   links.forEach(a => a.addEventListener('click', () => {
     if (nav.classList.contains('show')) {
       nav.classList.remove('show');
