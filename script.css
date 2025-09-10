@@ -1,22 +1,11 @@
-// script.js - small helpers (toggle mobile nav, set year, highlight nav)
+// script.js - only update year + active link
 (function () {
-  // mobile nav toggle
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isExpanded));
-      nav.classList.toggle('show');
-    });
-  }
-
-  // set copyright year in multiple places
+  // set copyright year
   const y = new Date().getFullYear();
-  const yearEls = Array.from(document.querySelectorAll('#year, #year-alt, #year-alt2, #year-alt3'));
-  yearEls.forEach(el => { if (el) el.textContent = y; });
+  document.querySelectorAll('#year, #year-alt, #year-alt2, #year-alt3')
+    .forEach(el => { if (el) el.textContent = y; });
 
-  // optional: ensure active nav based on filename
+  // highlight active nav
   const links = document.querySelectorAll('.nav-btn');
   const current = location.pathname.split('/').pop().toLowerCase() || 'lideta.html';
   links.forEach(a => {
@@ -27,24 +16,4 @@
       a.classList.remove('active');
     }
   });
-
-  // close mobile nav after clicking link (nice UX)
-  links.forEach(a => a.addEventListener('click', () => {
-    if (nav.classList.contains('show')) {
-      nav.classList.remove('show');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-  }));
 })();
-
-const toggle = document.querySelector('.nav-toggle');
-const nav = document.getElementById('main-nav');
-
-if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isExpanded));
-    nav.classList.toggle('show');
-  });
-}
-
