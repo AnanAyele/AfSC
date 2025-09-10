@@ -29,7 +29,6 @@
   });
 
   // close mobile nav after clicking link (nice UX)
-
   links.forEach(a => a.addEventListener('click', () => {
     if (nav.classList.contains('show')) {
       nav.classList.remove('show');
@@ -37,3 +36,15 @@
     }
   }));
 })();
+
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.getElementById('main-nav');
+
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isExpanded));
+    nav.classList.toggle('show');
+  });
+}
+

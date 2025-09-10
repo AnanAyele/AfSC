@@ -52,7 +52,45 @@ html,body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Rob
 }
 
 /* Mobile toggle */
-.nav-toggle { display:none; background:transparent; border:0; font-size:1.2rem; }
+.nav-toggle { 
+  display:none; 
+  background:transparent; 
+  border:0; 
+  font-size:1.4rem; 
+  cursor:pointer;
+}
+
+@media (max-width:720px) {
+  .nav-toggle { 
+    display:inline-block; 
+    z-index:200; 
+  }
+
+  .main-nav {
+    position: absolute;
+    right: 1rem;
+    top: 64px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(11,22,30,0.08);
+    flex-direction: column;
+    padding: 0.5rem;
+    display: none;       /* hidden by default */
+    min-width: 170px;
+  }
+
+  .main-nav.show { 
+    display:flex;        /* visible when toggled */
+  }
+
+  .nav-btn { 
+    width:100%; 
+    text-align:left; 
+    padding:0.65rem 0.9rem; 
+    border-radius:6px; 
+  }
+}
+
 
 /* Page layout */
 .page { max-width:1100px; margin:1.25rem auto; padding:0 1rem; }
@@ -61,7 +99,7 @@ html,body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Rob
 .media-section { margin-bottom:1.25rem; }
 .hero-image {
   width:100%;
-  height: clamp(180px, 35vw, 1000px);
+  height: clamp(180px, 50vw, 1000px);
   object-fit:cover;
   border-radius:8px;
   display:block;
