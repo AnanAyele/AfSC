@@ -1,17 +1,13 @@
-/* styles.css - modern academic, always-visible nav, full-viewport images */
+/* styles.css - modern & academic, responsive */
 
-/* Reset */
+/* Reset-ish */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  height: 100%;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  color:#1b2b3a;
-  background:#f6f8fa;
-}
+html,body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#1b2b3a; background:#f6f8fa; }
 
 /* Header */
 .site-header {
   display:flex;
+  gap:1rem;
   align-items:center;
   justify-content:space-between;
   padding:1rem 1.25rem;
@@ -20,7 +16,6 @@ html, body {
   position:sticky;
   top:0;
   z-index:100;
-  flex-wrap:wrap; /* ensures nav wraps neatly on tiny screens */
 }
 
 .brand h1 {
@@ -36,7 +31,6 @@ html, body {
   display:flex;
   gap:0.5rem;
   align-items:center;
-  flex-wrap: wrap; /* allow wrapping on very small screens */
 }
 .nav-btn {
   display:inline-block;
@@ -50,73 +44,67 @@ html, body {
   transition: all .18s ease;
   background: transparent;
 }
-.nav-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(11,22,30,0.04);
-}
+.nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(11,22,30,0.04); }
 .nav-btn.active {
   background: linear-gradient(180deg, rgba(3,105,161,0.08), rgba(3,105,161,0.03));
   border-color: rgba(3,105,161,0.15);
   color: #024a6b;
 }
 
+/* Mobile toggle */
+.nav-toggle { display:none; background:transparent; border:0; font-size:1.2rem; }
+
 /* Page layout */
-.page {
-  max-width:100%;
-  margin:0;
-  padding:0;
-}
+.page { max-width:1100px; margin:1.25rem auto; padding:0 1rem; }
 
-/* Full-viewport images */
-
-/* Hero image fits container */
+/* Media sections */
+.media-section { margin-bottom:1.25rem; }
 .hero-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  max-height: 100vh;
+  width:100%;
+  height: clamp(180px, 35vw, 1000px);
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+  box-shadow: 0 8px 30px rgba(11,22,30,0.05);
 }
 
-
-/* Map iframe matches the same container */
+/* Map wrapper to control aspect ratio */
 .map-wrap {
-  width: 100%;
-  height: 500px;      /* or adjust as needed */
-  overflow: hidden;
-  border-radius: 8px;
+  width:100%;
+  height: clamp(260px, 36vw, 620px);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow: 0 6px 20px rgba(11,22,30,0.04);
 }
-
 .map-wrap iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+  width:100%;
+  height:100%;
+  border:0;
 }
 
 /* Footer */
-.site-footer {
-  text-align:center;
-  padding:1rem;
-  color:#5a6a76;
-  font-size:0.85rem;
+.site-footer { text-align:center; padding:1rem; color:#5a6a76; font-size:0.85rem; }
+
+/* Responsive */
+@media (max-width:900px) {
+  .main-nav { gap:0.4rem; }
+  .brand h1 { font-size:1rem; }
 }
 
-
-
-
-
-
-
-
-
-
-/* Wrap both image and iframe in a container */
-.media-container {
-  max-width: 1000px;  /* or whatever width you want to match your image */
-  margin: 0 auto;     /* center on screen */
+@media (max-width:720px) {
+  .nav-toggle { display:inline-block; }
+  .main-nav {
+    position: absolute;
+    right: 1rem;
+    top: 64px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(11,22,30,0.08);
+    flex-direction: column;
+    padding: 0.5rem;
+    display: none;
+    min-width: 170px;
+  }
+  .main-nav.show { display:flex; }
+  .nav-btn { width:100%; text-align:left; padding:0.65rem 0.9rem; border-radius:6px; }
 }
-
-
-
-
-
